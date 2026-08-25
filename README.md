@@ -1,3 +1,5 @@
+
+
 # open-Chinese-ChatLLaMA
 Open-Llama是一个开源项目，提供了一整套用于构建大型语言模型的训练流程及代码，从数据集准备到分词、预训练、指令调优，以及强化学习技术 RLHF。
 ## **要求**
@@ -76,7 +78,7 @@ accelerate launch --config_file configs/default_config.yaml pretrain_llama.py
 
 其中我们使用了DeepSpeed stage1以减少显存占用。accelerate相关配置可见configs/default_config.yaml。
 
-训练相关超参数可见configs/train_config.py，目前我们使用10W词表的7B Llama模型进行训练，具体配置如下
+训练相关超参数可见configs/pretrain_config.py，目前我们使用10W词表的7B Llama模型进行训练，具体配置如下
 
 | max_length | batch_size | learning_rate | weight_decay | params | dimension | n heads | n layer | vocab_size |
 |------------|------------------|---------------|--------------|--------|-----------|---------|---------|------------|
@@ -178,5 +180,3 @@ accelerate launch --config_file configs/default_config.yaml instruction_tuning.p
 5. 加入根据Common Crawl构建预训练数据集相关代码，并开源相关数据集
 6. 加入多模态训练代码
 7. ......
-
-
